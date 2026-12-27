@@ -1,0 +1,44 @@
+{
+  "seed": 4,
+  "name": "schnapsen24",
+  "deck_size": 24,
+  "network": {
+    "hidden_sizes": [
+      256,
+      256
+    ]
+  },
+  "training": {
+    "games": 200000,
+    "buffer_capacity": 200000,
+    "warmup_transitions": 5000,
+    "batch_size": 256,
+    "transitions_per_update": 16,
+    "learning_rate": 0.0003,
+    "final_learning_rate": 3e-05,
+    "gamma": 1.0,
+    "max_grad_norm": 10.0,
+    "target_update_every": 1000,
+    "double_dqn": true,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_fraction": 0.4,
+    "win_reward": 1.0,
+    "loss_reward": -1.0,
+    "self_play_update_every": 5000,
+    "checkpoint_every": 50000,
+    "validate_every": 25000,
+    "validation_games": 1000,
+    "validation_opponents": [
+      "RandBot",
+      "BullyBot",
+      "Random+AlphaBeta"
+    ]
+  },
+  "opponents": {
+    "RandBot": 0.2,
+    "BullyBot": 0.2,
+    "Random+AlphaBeta": 0.2,
+    "self": 0.4
+  }
+}

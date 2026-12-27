@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.venv/
+build/
+dist/
+# Intermediate checkpoints are large and reproducible; final.pt is kept.
+runs/**/checkpoints/
+runs/dev/

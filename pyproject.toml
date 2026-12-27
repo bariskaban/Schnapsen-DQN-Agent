@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schnapsen-dqn"
+version = "0.1.0"
+description = "A deep Q-learning agent for the card game Schnapsen"
+readme = "README.md"
+# The upper bound comes from the engine, which pins scikit-learn 1.6.0.
+requires-python = ">=3.11,<3.14"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = [
+    "schnapsen @ git+https://github.com/intelligent-systems-course/schnapsen@0d0f1900f4cb6a6dc03c18a2b381bc31105c6ce0",
+    "torch==2.10.0",
+    "numpy>=2.0,<3",
+    "scipy>=1.14",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
